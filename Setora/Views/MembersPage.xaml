@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Setora.ViewModels"
+             xmlns:models="clr-namespace:Setora.Models"
+             x:Class="Setora.Views.MembersPage"
+             x:DataType="vm:MembersViewModel"
+             Title="Members">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" RowSpacing="14" Padding="24">
+
+        <!-- Row 0: actions (wraps to a new line when the window is narrow) -->
+        <FlexLayout Grid.Row="0" Wrap="Wrap">
+            <Button Text="+ New Member" Command="{Binding AddMemberCommand}" Margin="0,0,10,10" />
+            <Button Text="Edit" Command="{Binding EditMemberCommand}" Margin="0,0,10,10" />
+            <Button Text="Delete" Command="{Binding DeleteMemberCommand}" BackgroundColor="#C62828" Margin="0,0,10,10" />
+            <Button Text="Export CSV" Command="{Binding ExportCsvCommand}" Margin="0,0,10,10" />
+            <Button Text="Export JSON" Command="{Binding ExportJsonCommand}" Margin="0,0,10,10" />
+            <Button Text="Import JSON" Command="{Binding ImportJsonCommand}" Margin="0,0,10,10" />
+        </FlexLayout>
+
+        <!-- Row 1: search, filter and sort -->
+        <Grid Grid.Row="1" ColumnDefinitions="2*,*,*,1.4*" ColumnSpacing="12">
+            <VerticalStackLayout Grid.Column="0" Spacing="4">
+                <Label Text="Search" FontAttributes="Bold" FontSize="12" />
+                <Entry Text="{Binding SearchText}" Placeholder="Name, phone or email..." />
+            </VerticalStackLayout>
+            <VerticalStackLayout Grid.Column="1" Spacing="4">
+                <Label Text="Plan" FontAttributes="Bold" FontSize="12" />
+                <Picker ItemsSource="{Binding PlanFilterOptions}" SelectedItem="{Binding SelectedPlanFilter}" />
+            </VerticalStackLayout>
+            <VerticalStackLayout Grid.Column="2" Spacing="4">
+                <Label Text="Status" FontAttributes="Bold" FontSize="12" />
+                <Picker ItemsSource="{Binding StatusOptions}" SelectedItem="{Binding SelectedStatus}" />
+            </VerticalStackLayout>
+            <VerticalStackLayout Grid.Column="3" Spacing="4">
+                <Label Text="Sort by" FontAttributes="Bold" FontSize="12" />
+                <Picker ItemsSource="{Binding SortOptions}" SelectedItem="{Binding SelectedSort}" />
+            </VerticalStackLayout>
+        </Grid>
+
+        <!-- Row 2: table header -->
+        <Grid Grid.Row="2" ColumnDefinitions="2*,1.5*,1.2*,1.2*,1.2*,1*" Padding="12,0">
+            <Label Grid.Column="0" Text="Full name" FontAttributes="Bold" FontSize="12" />
+            <Label Grid.Column="1" Text="Phone" FontAttributes="Bold" FontSize="12" />
+            <Label Grid.Column="2" Text="Plan" FontAttributes="Bold" FontSize="12" />
+            <Label Grid.Column="3" Text="Joined" FontAttributes="Bold" FontSize="12" />
+            <Label Grid.Column="4" Text="Ends" FontAttributes="Bold" FontSize="12" />
+            <Label Grid.Column="5" Text="Status" FontAttributes="Bold" FontSize="12" />
+        </Grid>
+
+        <!-- Row 3: member rows -->
+        <CollectionView Grid.Row="3"
+                        ItemsSource="{Binding Members}"
+                        SelectionMode="Single"
+                        SelectedItem="{Binding SelectedMember}">
+            <CollectionView.EmptyView>
+                <Label Text="No members match your search." HorizontalOptions="Center" Margin="0,24" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Member">
+                    <Grid ColumnDefinitions="2*,1.5*,1.2*,1.2*,1.2*,1*" Padding="12" ColumnSpacing="8">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroupList>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Normal" />
+                                    <VisualState x:Name="Selected">
+                                        <VisualState.Setters>
+                                            <Setter Property="BackgroundColor" Value="#55512BD4" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                </VisualStateGroup>
+                            </VisualStateGroupList>
+                        </VisualStateManager.VisualStateGroups>
+
+                        <Label Grid.Column="0" Text="{Binding FullName}" FontAttributes="Bold" />
+                        <Label Grid.Column="1" Text="{Binding Phone}" />
+                        <Label Grid.Column="2" Text="{Binding Plan.Name}" />
+                        <Label Grid.Column="3" Text="{Binding JoinDate, StringFormat='{0:dd MMM yyyy}'}" />
+                        <Label Grid.Column="4" Text="{Binding MembershipEndDate, StringFormat='{0:dd MMM yyyy}'}" />
+                        <Label Grid.Column="5" Text="{Binding StatusText}" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Label Grid.Row="4" Text="{Binding SummaryText}" FontSize="12" />
+    </Grid>
+</ContentPage>

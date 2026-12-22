@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Setora.ViewModels"
+             x:Class="Setora.Views.MemberDetailPage"
+             x:DataType="vm:MemberDetailViewModel"
+             Title="{Binding PageTitle}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16" MaximumWidthRequest="900" HorizontalOptions="Start">
+
+            <Label Text="Fields marked * are required. The end date is calculated from the plan." FontSize="13" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="20" RowSpacing="14" RowDefinitions="Auto,Auto,Auto,Auto">
+
+                <VerticalStackLayout Grid.Row="0" Grid.Column="0" Spacing="4">
+                    <Label Text="First name *" FontAttributes="Bold" FontSize="12" />
+                    <Entry Text="{Binding FirstName}" Placeholder="e.g. Elif" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Row="0" Grid.Column="1" Spacing="4">
+                    <Label Text="Last name *" FontAttributes="Bold" FontSize="12" />
+                    <Entry Text="{Binding LastName}" Placeholder="e.g. Demir" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Row="1" Grid.Column="0" Spacing="4">
+                    <Label Text="Phone *" FontAttributes="Bold" FontSize="12" />
+                    <Entry Text="{Binding Phone}" Keyboard="Telephone" Placeholder="e.g. 0555 214 33 10" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Row="1" Grid.Column="1" Spacing="4">
+                    <Label Text="Email" FontAttributes="Bold" FontSize="12" />
+                    <Entry Text="{Binding Email}" Keyboard="Email" Placeholder="e.g. name@example.com" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Row="2" Grid.Column="0" Spacing="4">
+                    <Label Text="Birth date *" FontAttributes="Bold" FontSize="12" />
+                    <DatePicker Date="{Binding BirthDate}" Format="dd MMM yyyy" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Row="2" Grid.Column="1" Spacing="4">
+                    <Label Text="Membership plan *" FontAttributes="Bold" FontSize="12" />
+                    <Picker ItemsSource="{Binding Plans}" SelectedItem="{Binding SelectedPlan}" Title="Select a plan" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Row="3" Grid.Column="0" Spacing="4">
+                    <Label Text="Start date *" FontAttributes="Bold" FontSize="12" />
+                    <DatePicker Date="{Binding JoinDate}" Format="dd MMM yyyy" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Row="3" Grid.Column="1" Spacing="4">
+                    <Label Text="End date (calculated)" FontAttributes="Bold" FontSize="12" />
+                    <Label Text="{Binding EndDateText}" FontSize="16" Padding="0,10,0,0" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <HorizontalStackLayout Spacing="8">
+                <CheckBox IsChecked="{Binding IsActive}" />
+                <Label Text="Active member" VerticalOptions="Center" />
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout Spacing="10">
+                <Button Text="Save Member" Command="{Binding SaveCommand}" />
+                <Button Text="Cancel" Command="{Binding CancelCommand}" />
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

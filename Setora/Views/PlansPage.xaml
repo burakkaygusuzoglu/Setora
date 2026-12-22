@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Setora.ViewModels"
+             xmlns:models="clr-namespace:Setora.Models"
+             x:Class="Setora.Views.PlansPage"
+             x:DataType="vm:PlansViewModel"
+             Title="Membership Plans">
+
+    <Grid ColumnDefinitions="2*,*" ColumnSpacing="24" Padding="24">
+
+        <!-- LEFT: list of plans -->
+        <Grid Grid.Column="0" RowDefinitions="Auto,*" RowSpacing="12">
+            <Label Text="Plans" FontSize="22" FontAttributes="Bold" />
+
+            <CollectionView Grid.Row="1"
+                            ItemsSource="{Binding Plans}"
+                            SelectionMode="Single"
+                            SelectedItem="{Binding SelectedPlan}">
+                <CollectionView.EmptyView>
+                    <Label Text="No plans yet." HorizontalOptions="Center" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:MembershipPlan">
+                        <Border Padding="14" Margin="0,4" StrokeShape="RoundRectangle 8">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <VerticalStackLayout Spacing="2">
+                                    <Label Text="{Binding Name}" FontSize="16" FontAttributes="Bold" />
+                                    <Label Text="{Binding Description}" FontSize="12" />
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="1" Spacing="2" HorizontalOptions="End">
+                                    <Label Text="{Binding Price, StringFormat='{0:N0}'}" FontSize="16" FontAttributes="Bold" HorizontalOptions="End" />
+                                    <Label Text="{Binding DurationInMonths, StringFormat='{0} month(s)'}" FontSize="12" HorizontalOptions="End" />
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+
+        <!-- RIGHT: add / edit form -->
+        <ScrollView Grid.Column="1">
+            <VerticalStackLayout Spacing="8">
+                <Label Text="{Binding FormTitle}" FontSize="22" FontAttributes="Bold" />
+
+                <Label Text="Plan name" />
+                <Entry Text="{Binding Name}" Placeholder="e.g. Student Monthly" />
+
+                <Label Text="Duration (months)" />
+                <Entry Text="{Binding Duration}" Keyboard="Numeric" Placeholder="e.g. 1" />
+
+                <Label Text="Price" />
+                <Entry Text="{Binding Price}" Keyboard="Numeric" Placeholder="e.g. 1500" />
+
+                <Label Text="Description" />
+                <Editor Text="{Binding Description}" HeightRequest="80" />
+
+                <Button Text="Save Plan" Command="{Binding SavePlanCommand}" Margin="0,8,0,0" />
+                <Button Text="New Plan" Command="{Binding NewPlanCommand}" />
+                <Button Text="Delete" Command="{Binding DeletePlanCommand}" BackgroundColor="#C62828" />
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

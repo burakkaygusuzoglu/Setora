@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Setora.Views.AboutPage"
+             Title="About &amp; Help">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="14" MaximumWidthRequest="900" HorizontalOptions="Start">
+
+            <Label Text="Setora" FontSize="28" FontAttributes="Bold" />
+            <Label x:Name="VersionLabel" FontSize="13" />
+            <Label Text="Setora is a desktop app for managing a gym: members, membership plans and daily check-ins, with a dashboard of key statistics." />
+
+            <Label Text="Developer: Burak Kaygusuzoğlu" />
+            <Label Text="Course: Visual Programming · International Balkan University" />
+            <Label Text="Built with: .NET 11, .NET MAUI (XAML), MVVM (CommunityToolkit.Mvvm), SQLite with Entity Framework Core" />
+
+            <Label Text="How to use" FontSize="20" FontAttributes="Bold" Margin="0,12,0,0" />
+            <Label Text="1. Plans: create the memberships you sell, with duration and price." />
+            <Label Text="2. Members: click + New Member, fill in the form and choose a plan. The end date is calculated automatically." />
+            <Label Text="3. Search by name, phone or email; filter by plan or status; sort by name, end date or join date." />
+            <Label Text="4. Select a member and click Edit or Delete. A plan that still has members cannot be deleted." />
+            <Label Text="5. Export the current list as CSV or JSON (saved to Documents), or import members from a JSON file." />
+            <Label Text="6. Check-ins: pick a member and record their visit. The Dashboard shows totals and charts." />
+
+            <Label Text="Data storage" FontSize="20" FontAttributes="Bold" Margin="0,12,0,0" />
+            <Label Text="All data is stored locally in a SQLite database. Nothing is sent over the internet." />
+            <Label x:Name="DbPathLabel" FontSize="12" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

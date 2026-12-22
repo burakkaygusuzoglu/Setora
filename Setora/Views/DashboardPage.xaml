@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Setora.ViewModels"
+             xmlns:models="clr-namespace:Setora.Models"
+             x:Class="Setora.Views.DashboardPage"
+             x:DataType="vm:DashboardViewModel"
+             Title="Dashboard">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16">
+
+            <!-- Statistic cards (wrap to the next line on small windows) -->
+            <FlexLayout Wrap="Wrap">
+                <Border Padding="18" Margin="0,0,14,14" WidthRequest="200" StrokeShape="RoundRectangle 10">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Total Members" FontSize="13" />
+                        <Label Text="{Binding TotalMembers}" FontSize="30" FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Padding="18" Margin="0,0,14,14" WidthRequest="200" StrokeShape="RoundRectangle 10">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Active Memberships" FontSize="13" />
+                        <Label Text="{Binding ActiveMembers}" FontSize="30" FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Padding="18" Margin="0,0,14,14" WidthRequest="200" StrokeShape="RoundRectangle 10">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Expired" FontSize="13" />
+                        <Label Text="{Binding ExpiredMembers}" FontSize="30" FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Padding="18" Margin="0,0,14,14" WidthRequest="200" StrokeShape="RoundRectangle 10">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Today's Check-ins" FontSize="13" />
+                        <Label Text="{Binding TodayCheckIns}" FontSize="30" FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Padding="18" Margin="0,0,14,14" WidthRequest="200" StrokeShape="RoundRectangle 10" Stroke="#E6A23C">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Expiring in 7 Days" FontSize="13" />
+                        <Label Text="{Binding ExpiringSoonCount}" FontSize="30" FontAttributes="Bold" TextColor="#E6A23C" />
+                    </VerticalStackLayout>
+                </Border>
+            </FlexLayout>
+
+            <!-- Charts -->
+            <FlexLayout Wrap="Wrap">
+                <Border Padding="20" Margin="0,0,14,14" WidthRequest="460" StrokeShape="RoundRectangle 10">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="Check-ins, Last 7 Days" FontSize="16" FontAttributes="Bold" />
+                        <HorizontalStackLayout Spacing="16" HeightRequest="200" BindableLayout.ItemsSource="{Binding CheckInBars}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="models:ChartBar">
+                                    <VerticalStackLayout Spacing="4" VerticalOptions="End" WidthRequest="44">
+                                        <Label Text="{Binding Value}" FontSize="12" HorizontalOptions="Center" />
+                                        <BoxView HeightRequest="{Binding Size}" WidthRequest="32" Color="#512BD4"
+                                                 CornerRadius="4,4,0,0" HorizontalOptions="Center" />
+                                        <Label Text="{Binding Label}" FontSize="12" HorizontalOptions="Center" />
+                                    </VerticalStackLayout>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Padding="20" Margin="0,0,14,14" WidthRequest="420" StrokeShape="RoundRectangle 10">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="Members by Plan" FontSize="16" FontAttributes="Bold" />
+                        <VerticalStackLayout Spacing="14" BindableLayout.ItemsSource="{Binding PlanBars}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="models:ChartBar">
+                                    <VerticalStackLayout Spacing="4">
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <Label Text="{Binding Label}" FontAttributes="Bold" />
+                                            <Label Grid.Column="1" Text="{Binding Value, StringFormat='{0} members'}" FontSize="12" />
+                                        </Grid>
+                                        <BoxView HeightRequest="10" WidthRequest="{Binding Size}" HorizontalOptions="Start"
+                                                 Color="#512BD4" CornerRadius="5" />
+                                    </VerticalStackLayout>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+            </FlexLayout>
+
+            <!-- Memberships expiring soon -->
+            <Label Text="Memberships Expiring Soon" FontSize="16" FontAttributes="Bold" />
+            <Grid ColumnDefinitions="2*,1.5*,1.5*" Padding="12,0">
+                <Label Text="Member" FontAttributes="Bold" FontSize="12" />
+                <Label Grid.Column="1" Text="Plan" FontAttributes="Bold" FontSize="12" />
+                <Label Grid.Column="2" Text="End date" FontAttributes="Bold" FontSize="12" />
+            </Grid>
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding ExpiringSoon}"
+                                 BindableLayout.EmptyView="No memberships expire in the next 7 days.">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="models:Member">
+                        <Grid ColumnDefinitions="2*,1.5*,1.5*" Padding="12,8">
+                            <Label Text="{Binding FullName}" FontAttributes="Bold" />
+                            <Label Grid.Column="1" Text="{Binding Plan.Name}" />
+                            <Label Grid.Column="2" Text="{Binding MembershipEndDate, StringFormat='{0:dd MMM yyyy}'}" />
+                        </Grid>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

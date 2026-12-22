@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Setora.ViewModels"
+             xmlns:models="clr-namespace:Setora.Models"
+             x:Class="Setora.Views.CheckInsPage"
+             x:DataType="vm:CheckInsViewModel"
+             Title="Check-ins">
+
+    <Grid ColumnDefinitions="*,1.6*" ColumnSpacing="24" Padding="24">
+
+        <!-- LEFT: record a check-in -->
+        <Border Grid.Column="0" Padding="20" StrokeShape="RoundRectangle 10" VerticalOptions="Start">
+            <VerticalStackLayout Spacing="12">
+                <Label Text="Record Check-in" FontSize="20" FontAttributes="Bold" />
+                <Label Text="Member" FontAttributes="Bold" FontSize="12" />
+                <Picker ItemsSource="{Binding Members}" SelectedItem="{Binding SelectedMember}" Title="Select a member" />
+                <Label Text="{Binding MemberInfo}" FontSize="13" />
+                <Button Text="Check In" Command="{Binding CheckInCommand}" HeightRequest="50" />
+                <Label Text="Expired or inactive members cannot check in, and each member can check in once per day." FontSize="12" />
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- RIGHT: check-ins of the selected day -->
+        <Grid Grid.Column="1" RowDefinitions="Auto,Auto,*" RowSpacing="12">
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Text="{Binding ListTitle}" FontSize="20" FontAttributes="Bold" VerticalOptions="Center" />
+                <DatePicker Grid.Column="1" Date="{Binding SelectedDate}" Format="dd MMM yyyy" />
+            </Grid>
+
+            <Grid Grid.Row="1" ColumnDefinitions="1*,2*,1.5*" Padding="12,0">
+                <Label Text="Time" FontAttributes="Bold" FontSize="12" />
+                <Label Grid.Column="1" Text="Member" FontAttributes="Bold" FontSize="12" />
+                <Label Grid.Column="2" Text="Plan" FontAttributes="Bold" FontSize="12" />
+            </Grid>
+
+            <CollectionView Grid.Row="2" ItemsSource="{Binding CheckIns}">
+                <CollectionView.EmptyView>
+                    <Label Text="No check-ins on this day." HorizontalOptions="Center" Margin="0,24" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:CheckIn">
+                        <Grid ColumnDefinitions="1*,2*,1.5*" Padding="12">
+                            <Label Text="{Binding CheckInTime, StringFormat='{0:HH:mm}'}" FontAttributes="Bold" />
+                            <Label Grid.Column="1" Text="{Binding Member.FullName}" />
+                            <Label Grid.Column="2" Text="{Binding Member.Plan.Name}" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+    </Grid>
+</ContentPage>
